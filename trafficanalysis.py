@@ -49,3 +49,24 @@ if traffic[peak_hour] > avg_traffic:
     st.info(f"**Optimization Strategy:** Increase green signal duration at **{peak_hour}** to handle the surge of {traffic[peak_hour]} vehicles.")
 else:
     st.success("Traffic flow is stable across all monitored hours.")
+    import streamlit as st
+import segno
+from io import BytesIO
+
+# 1. Define the URL of your deployed app
+# Replace this with the actual URL Streamlit gave you
+app_url = "https://trafficpythonanalyst-dashboardgit-slherfdqq4u2vup8jnbm8y.streamlit.app/"
+
+# 2. Create the QR code
+# 'scale' adjusts the size; 'border' adjusts the white space around it
+qr = segno.make_qr(app_url)
+
+# 3. Save the QR code to a buffer (memory) instead of a file
+# This is necessary for web deployment
+buffer = BytesIO()
+qr.save(buffer, kind='png', scale=5)
+
+# 4. Display in the Streamlit Sidebar
+st.sidebar.markdown("---")
+st.sidebar.subheader("📱 View on Mobile")
+st.sidebar.image(buffer.getvalue(), caption="Scan to open app")
